@@ -53,6 +53,24 @@ function extractText() {
 }
 ```
 
+## ⚠️ Note for Vite / ESModule users
+
+In some environments like Vite, you may encounter the following error:
+
+pdfToText is not a function
+
+This happens due to ESModule/CommonJS compatibility, where the import resolves to an object like:
+
+{ default: function }
+
+### Fix
+
+Use the default export explicitly:
+
+```js
+const text = await pdfToText.default(file);
+```
+
 ## Contributing
 
 This project welcomes contributions and suggestions.
